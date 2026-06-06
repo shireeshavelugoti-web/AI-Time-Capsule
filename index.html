@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Time Capsule</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">AI Time Capsule</span>
+        <h1>Meet your future self today and build the path to become them tomorrow.</h1>
+        <p>
+          Capture your ambitions, skills, and dreams. Generate an AI-powered roadmap,
+          motivational letter, milestone timeline, and future-self guidance.
+        </p>
+      </div>
+      <div class="hero-card">
+        <h2>Create your future profile</h2>
+        <form id="profileForm">
+          <div class="form-grid">
+            <label>
+              Name
+              <input type="text" id="name" placeholder="Your name" required />
+            </label>
+            <label>
+              Career goal
+              <input type="text" id="careerGoal" placeholder="AI engineer, designer, leader..." required />
+            </label>
+            <label>
+              Current skills
+              <input type="text" id="skills" placeholder="Coding, writing, design, research..." required />
+            </label>
+            <label>
+              Interests
+              <input type="text" id="interests" placeholder="Machine learning, creativity, leadership..." required />
+            </label>
+            <label class="full-width">
+              Aspirations
+              <textarea id="aspirations" rows="4" placeholder="What do you want to achieve in 5 years?" required></textarea>
+            </label>
+          </div>
+          <button type="submit">Generate Capsule</button>
+        </form>
+      </div>
+    </header>
+
+    <main>
+      <section class="result-grid">
+        <article class="result-card">
+          <h2>Future Self Letter</h2>
+          <div id="letterOutput" class="output-panel">
+            <p>Complete the form to create your inspiring letter.</p>
+          </div>
+        </article>
+
+        <article class="result-card">
+          <h2>Career Roadmap</h2>
+          <div id="roadmapOutput" class="output-panel">
+            <p>Your short, mid, and long-term plan will appear here.</p>
+          </div>
+        </article>
+
+        <article class="result-card">
+          <h2>Milestone Timeline</h2>
+          <div id="timelineOutput" class="output-panel">
+            <p>See your journey mapped over 1, 3, and 5 years.</p>
+          </div>
+        </article>
+
+        <article class="result-card">
+          <h2>Daily Motivation</h2>
+          <div id="motivationOutput" class="output-panel">
+            <p>Receive encouragement to stay consistent and inspired.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="chat-section">
+        <div class="chat-card">
+          <h2>Future Self Chat</h2>
+          <p>Ask your future self a question and get guidance.</p>
+          <form id="chatForm">
+            <input type="text" id="chatQuestion" placeholder="Ask something like 'How can I become a great AI engineer?'" required />
+            <button type="submit">Ask Future Self</button>
+          </form>
+          <div id="chatOutput" class="output-panel">
+            <p>Your future guidance will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="section-header">
+          <div>
+            <h2>Progress Dashboard</h2>
+            <p>Track your milestone readiness, roadmap strength, and momentum.</p>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="dashboard-card">
+            <h3>Goal Completion</h3>
+            <div class="progress-bar">
+              <span id="goalProgress" style="width: 0%"></span>
+            </div>
+            <p id="goalProgressLabel">Complete the form to see your progress score.</p>
+          </article>
+
+          <article class="dashboard-card">
+            <h3>Milestones</h3>
+            <ul id="milestoneList" class="milestone-list">
+              <li>Generate your profile to load milestone suggestions.</li>
+            </ul>
+          </article>
+
+          <article class="dashboard-card">
+            <h3>Momentum</h3>
+            <p id="momentumText">Your motivation summary will appear here.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+@media (max-width: 660px) {
+  .app-shell {
+    padding: 20px 14px 32px;
+  }
+
+  .hero,
+  .result-grid,
+  .dashboard-grid,
+  #chatForm {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card,
+  .result-card,
+  .chat-card,
+  .dashboard-card {
+    padding: 22px;
+  }
+
+  #chatForm input[type="text"],
+  button {
+    width: 100%;
+  }
+
+  .form-grid {
+    gap: 14px;
+  }
+}
