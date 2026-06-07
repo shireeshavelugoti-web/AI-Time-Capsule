@@ -7,153 +7,164 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="hero">
+  <div class="page-shell">
+    <div class="floating-blobs" aria-hidden="true">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+    <div class="top-bar">
+      <div class="top-bar__brand">AI Time Capsule</div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">Light mode</button>
+    </div>
+
+    <header class="site-hero">
       <div class="hero-copy">
         <span class="eyebrow">AI Time Capsule</span>
-        <h1>Meet your future self today and build the path to become them tomorrow.</h1>
-        <p>
-          Capture your ambitions, skills, and dreams. Generate an AI-powered roadmap,
-          motivational letter, milestone timeline, and future-self guidance.
-        </p>
+        <h1>Capture your ambition today and let your future self guide tomorrow.</h1>
+        <p>Build a career roadmap, generate a motivating future-self letter, and track progress with a modern responsive AI planning experience.</p>
       </div>
-      <div class="hero-card">
-        <h2>Create your future profile</h2>
-        <form id="profileForm">
-          <div class="form-grid">
-            <label>
-              Name
-              <input type="text" id="name" placeholder="Your name" required />
-            </label>
-            <label>
-              Career goal
-              <input type="text" id="careerGoal" placeholder="AI engineer, designer, leader..." required />
-            </label>
-            <label>
-              Current skills
-              <input type="text" id="skills" placeholder="Coding, writing, design, research..." required />
-            </label>
-            <label>
-              Interests
-              <input type="text" id="interests" placeholder="Machine learning, creativity, leadership..." required />
-            </label>
-            <label class="full-width">
-              Aspirations
-              <textarea id="aspirations" rows="4" placeholder="What do you want to achieve in 5 years?" required></textarea>
-            </label>
-          </div>
-          <button type="submit">Generate Capsule</button>
-        </form>
+
+      <div class="hero-panel" aria-hidden="true">
+        <div class="hero-panel__glow"></div>
+        <div class="hero-panel__card">
+          <strong>Design your future</strong>
+          <p>Complete your profile to unlock the next stage of your AI career journey.</p>
+        </div>
       </div>
     </header>
 
     <main>
-      <section class="result-grid">
-        <article class="result-card">
-          <h2>Future Self Letter</h2>
-          <div id="letterOutput" class="output-panel">
-            <p>Complete the form to create your inspiring letter.</p>
+      <section class="section profile-section" aria-labelledby="career-form-title">
+        <div class="section-heading">
+          <p class="section-label">Career Information</p>
+          <h2 id="career-form-title">Build your AI Time Capsule</h2>
+          <p>Tell us your name, career goal, skills, interests, and aspirations to generate your personal future-self guidance.</p>
+        </div>
+
+        <form id="profileForm" class="profile-form" novalidate>
+          <div class="form-grid">
+            <label for="name">
+              <span>Name</span>
+              <input type="text" id="name" name="name" placeholder="Your name" required />
+            </label>
+            <label for="careerGoal">
+              <span>Career Goal</span>
+              <input type="text" id="careerGoal" name="careerGoal" placeholder="AI engineer, product lead, designer..." required />
+            </label>
+            <label for="skills">
+              <span>Skills</span>
+              <input type="text" id="skills" name="skills" placeholder="Coding, storytelling, research..." required />
+            </label>
+            <label for="interests">
+              <span>Interests</span>
+              <input type="text" id="interests" name="interests" placeholder="Machine learning, creativity, leadership..." required />
+            </label>
+            <label for="aspirations" class="textarea-label">
+              <span>Aspirations</span>
+              <textarea id="aspirations" name="aspirations" rows="5" placeholder="What do you want to achieve in 5 years?" required></textarea>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit">Create Time Capsule</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section card-grid-section">
+        <article class="card" aria-labelledby="letter-title">
+          <div class="card-heading">
+            <span class="eyebrow">Future Letter</span>
+            <h2 id="letter-title">Future Self Letter</h2>
+          </div>
+          <div id="letterOutput" class="card-body">
+            <p>Complete the form to receive your personalized letter.</p>
           </div>
         </article>
 
-        <article class="result-card">
-          <h2>Career Roadmap</h2>
-          <div id="roadmapOutput" class="output-panel">
-            <p>Your short, mid, and long-term plan will appear here.</p>
+        <article class="card" aria-labelledby="roadmap-title">
+          <div class="card-heading">
+            <span class="eyebrow">Roadmap</span>
+            <h2 id="roadmap-title">Career Roadmap</h2>
           </div>
-        </article>
-
-        <article class="result-card">
-          <h2>Milestone Timeline</h2>
-          <div id="timelineOutput" class="output-panel">
-            <p>See your journey mapped over 1, 3, and 5 years.</p>
-          </div>
-        </article>
-
-        <article class="result-card">
-          <h2>Daily Motivation</h2>
-          <div id="motivationOutput" class="output-panel">
-            <p>Receive encouragement to stay consistent and inspired.</p>
+          <div id="roadmapOutput" class="card-body">
+            <p>Your short-term, mid-term, and long-term plan will appear here.</p>
           </div>
         </article>
       </section>
 
-      <section class="chat-section">
-        <div class="chat-card">
-          <h2>Future Self Chat</h2>
-          <p>Ask your future self a question and get guidance.</p>
-          <form id="chatForm">
-            <input type="text" id="chatQuestion" placeholder="Ask something like 'How can I become a great AI engineer?'" required />
-            <button type="submit">Ask Future Self</button>
-          </form>
-          <div id="chatOutput" class="output-panel">
-            <p>Your future guidance will appear here.</p>
-          </div>
+      <section class="section chat-section" aria-labelledby="chat-title">
+        <div class="section-heading">
+          <p class="section-label">Future Self Chat</p>
+          <h2 id="chat-title">Ask your future self</h2>
+          <p>Get guidance, encouragement, or planning advice in a quick chat experience.</p>
+        </div>
+
+        <form id="chatForm" class="chat-form" novalidate>
+          <label for="chatQuestion" class="visually-hidden">Chat question</label>
+          <input type="text" id="chatQuestion" name="chatQuestion" placeholder="How can I become a great AI engineer?" required />
+          <button type="submit">Ask</button>
+        </form>
+
+        <div id="chatOutput" class="chat-output">
+          <p>Ask a question after you create your profile to hear from your future self.</p>
         </div>
       </section>
 
-      <section class="dashboard-section">
-        <div class="section-header">
-          <div>
-            <h2>Progress Dashboard</h2>
-            <p>Track your milestone readiness, roadmap strength, and momentum.</p>
-          </div>
+      <section class="section dashboard-section" aria-labelledby="dashboard-title">
+        <div class="section-heading">
+          <p class="section-label">Progress Dashboard</p>
+          <h2 id="dashboard-title">Progress dashboard</h2>
+          <p>Track your readiness, milestone ideas, and momentum in one place.</p>
         </div>
 
         <div class="dashboard-grid">
-          <article class="dashboard-card">
+          <div class="dashboard-card">
             <h3>Goal Completion</h3>
-            <div class="progress-bar">
-              <span id="goalProgress" style="width: 0%"></span>
+            <div class="progress-track" aria-hidden="true">
+              <span id="goalProgress" class="progress-fill"></span>
             </div>
-            <p id="goalProgressLabel">Complete the form to see your progress score.</p>
-          </article>
+            <p id="goalProgressLabel">Complete your profile to reveal your score.</p>
+          </div>
 
-          <article class="dashboard-card">
-            <h3>Milestones</h3>
+          <div class="dashboard-card">
+            <h3>Milestone Ideas</h3>
             <ul id="milestoneList" class="milestone-list">
               <li>Generate your profile to load milestone suggestions.</li>
             </ul>
-          </article>
+          </div>
 
-          <article class="dashboard-card">
+          <div id="workiqCard" class="dashboard-card">
+            <h3>Work IQ Insights</h3>
+            <div class="card-body">
+              <p>Create your profile to surface focused OKRs, time allocation, and review cadence.</p>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
             <h3>Momentum</h3>
             <p id="momentumText">Your motivation summary will appear here.</p>
-          </article>
+          </div>
         </div>
       </section>
     </main>
+
+    <section class="section timeline-section" aria-labelledby="timeline-title">
+      <div class="section-heading">
+        <p class="section-label">Interactive Timeline</p>
+        <h2 id="timeline-title">Your Career Timeline</h2>
+        <p>Visualize and interact with milestone ideas to build momentum over time.</p>
+      </div>
+
+      <div id="timeline" class="timeline" aria-live="polite"></div>
+    </section>
+
+    <footer class="site-footer">
+      <p>AI Time Capsule © 2026 · Plan with clarity, confidence, and a future-focused mindset.</p>
+    </footer>
   </div>
 
   <script src="app.js"></script>
 </body>
 </html>
-
-@media (max-width: 660px) {
-  .app-shell {
-    padding: 20px 14px 32px;
-  }
-
-  .hero,
-  .result-grid,
-  .dashboard-grid,
-  #chatForm {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-card,
-  .result-card,
-  .chat-card,
-  .dashboard-card {
-    padding: 22px;
-  }
-
-  #chatForm input[type="text"],
-  button {
-    width: 100%;
-  }
-
-  .form-grid {
-    gap: 14px;
-  }
-}
