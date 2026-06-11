@@ -18,6 +18,8 @@ The goal of AI Time Capsule is to bridge the gap between dreams and achievement 
 
 ## Technologies Used
 
+-VS CODE
+-GITHUB COPILOT
 - HTML5
 - CSS3
 - JavaScript (ES6)
